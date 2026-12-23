@@ -1,0 +1,22 @@
+name: Lipi India Readiness
+description: Check Indic localisation in CI. Missing keys, placeholder mismatch, English leftovers, India readiness score.
+author: Pixel Culture
+branding:
+  icon: globe
+  color: orange
+inputs:
+  locales-dir:
+    description: Directory with locale JSON files, en.json plus hi.json, ml.json etc
+    required: false
+    default: locales
+  languages:
+    description: Comma separated language codes to check
+    required: false
+    default: hi,ml,ta,te,kn,bn,mr
+  strict:
+    description: Fail check on issues
+    required: false
+    default: "false"
+runs:
+  using: node20
+  main: src/index.js
